@@ -1,9 +1,15 @@
 import numpy as np
 
-def sigmoid(x):
+def sigmoid(x: list | float) -> np.ndarray | float:
     """
     Vectorized sigmoid function.
     """
     # Write code here
-    x=np.array(x)
-    return 1/(1 + np.exp(-x))
+    np_array = np.array(x)
+    result = 1 / (1 + np.exp(-np_array))
+    
+    # If the original input was a scalar, extract and return it as a pure float
+    if isinstance(x, (int, float)):
+        return float(result)
+        
+    return result
